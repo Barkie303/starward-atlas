@@ -101,8 +101,25 @@ export function makePlanets(seed) {
     }
     usedAngles.push({ ring: def.ring, angle });
     const distC = RING_RADIUS[def.ring] + rng.range(-140, 140);
-    const x = Math.min(WORLD_W - 260, Math.max(260, HOME.x + Math.cos(angle) * distC));
-    const y = Math.min(WORLD_H - 240, Math.max(240, HOME.y + Math.sin(angle) * distC * 0.62));
+    const place = (a) => {
+      let px = HOME.x + Math.cos(a) * distC;
+      let py = HOME.y + Math.sin(a) * distC * 0.62;
+      if (px < 280 || px > WORLD_W - 280) { a = Math.PI - a; px = HOME.x + Math.cos(a) * distC; }
+      if (py < 260 || py > WORLD_H - 260) { a = -a; py = HOME.y + Math.sin(a) * distC * 0.62; px = HOME.x + Math.cos(a) * distC; }
+      return {
+        x: Math.min(WORLD_W - 280, Math.max(280, px)),
+        y: Math.min(WORLD_H - 260, Math.max(260, py)),
+      };
+    };
+    let spot = place(angle);
+    for (let tries = 0; tries < 24; tries++) {
+      const crowded = planets.some((q) => Math.hypot(q.x - spot.x, q.y - spot.y) < 330);
+      if (!crowded) break;
+      angle += 0.45;
+      spot = place(angle);
+    }
+    const x = spot.x;
+    const y = spot.y;
     const radius = def.kind === 'gasgiant' ? 96 : rng.int(46, 72);
     planets.push({
       id: i, kind: def.kind, name: def.name, x, y, radius,

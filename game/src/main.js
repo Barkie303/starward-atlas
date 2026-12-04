@@ -109,7 +109,7 @@ function frame(now) {
   handleKeys();
   const cam = drawWorld(ctx, world);
   handleClicks(cam);
-  if (screen === 'play') {
+  if (screen === 'play' && !scene) {
     updateWorld(world, input, dt);
     dockGrace = Math.max(0, dockGrace - dt);
     if (!world.won && !world.over && dockGrace <= 0 && tryDock(world)) {

@@ -72,7 +72,7 @@ export const FONT = {
 // On-screen buttons: hud.js draws them, input.js hit-tests them.
 export const BUTTONS = {
   scan:    { x: 24,  y: 648, w: 132, h: 50, label: 'SCAN  [E]' },
-  harvest: { x: 168, y: 648, w: 168, h: 50, label: 'HARVEST  [Space]' },
+  harvest: { x: 168, y: 648, w: 200, h: 50, label: 'HARVEST  [Space]' },
 };
 
 export const LAYOUT = {

@@ -32,37 +32,37 @@ export function stageShot(world, scene) {
   const byKind = (kind, nth) =>
     world.planets.filter((p) => p.kind === kind)[nth || 0];
   if (scene === 'cover') {
-    const giant = byKind('gasgiant');
-    const crystal = byKind('crystal');
     const ruin = byKind('ruin', 0);
-    [byKind('verdant'), crystal, ruin, giant, byKind('ocean')].forEach((p) => chart(world, p));
+    [byKind('verdant'), byKind('crystal'), byKind('mushroom'), ruin, byKind('ocean')]
+      .forEach((p) => chart(world, p));
     world.cargo = { crystals: 5, fruit: 6, shards: 4, pages: 1 };
     world.score = 742;
     fakeLog(world);
-    world.ship.x = giant.x - 330;
-    world.ship.y = giant.y + 130;
-    world.ship.angle = -0.25;
-    world.ship.fuel = 68;
-    world.ship.hull = 92;
+    world.ship.x = 1490;
+    world.ship.y = 1630;
+    world.ship.angle = -0.32;
     world.selectedId = ruin.id;
     world.time = 214;
-    thrustStep(world, 26);
+    thrustStep(world, 22);
+    world.ship.fuel = 68;
+    world.ship.hull = 92;
   } else if (scene === 'scan') {
-    const ruin = byKind('ruin', 1);
-    [byKind('verdant'), byKind('frost'), byKind('ruin', 0)].forEach((p) => chart(world, p));
+    const ruin = byKind('ruin', 0);
+    [byKind('verdant'), byKind('frost'), byKind('crystal'), ruin].forEach((p) => chart(world, p));
     world.cargo = { crystals: 3, fruit: 2, shards: 5, pages: 1 };
-    world.score = 486;
+    world.score = 616;
     fakeLog(world);
-    world.ship.x = ruin.x - ruin.radius - 190;
-    world.ship.y = ruin.y + 40;
-    world.ship.angle = 0.15;
+    world.ship.x = ruin.x - 235;
+    world.ship.y = ruin.y + 35;
+    world.ship.angle = 0.1;
     world.ship.fuel = 54;
     world.selectedId = ruin.id;
-    world.scan = { planetId: ruin.id, t: 0.55 };
-    world.card = { planet: world.planets[byKind('ruin', 0).id], t: 0.4 };
     world.time = 322;
-    thrustStep(world, 8);
-    world.scan = { planetId: ruin.id, t: 0.55 };
+    thrustStep(world, 6);
+    world.ship.fuel = 54;
+    world.ship.hull = 100;
+    world.scan = { planetId: ruin.id, t: 0.62 };
+    world.card = { planet: ruin, t: 0.5 };
   } else if (scene === 'atlas') {
     world.planets.slice(0, 10).forEach((p) => chart(world, p));
     world.cargo = { crystals: 4, fruit: 5, shards: 6, pages: 2 };

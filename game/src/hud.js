@@ -66,7 +66,7 @@ function drawTopBar(ctx, world) {
   ctx.fillStyle = PALETTE.ink;
   ctx.font = FONT.big;
   ctx.fillText(String(Math.ceil(s.hull)), 406, 44);
-  stat(ctx, 468, 24, 'FUEL CRYSTALS [C]', String(world.cargo.crystals), PALETTE.crystal);
+  stat(ctx, 468, 24, 'CRYSTALS [C]', String(world.cargo.crystals), PALETTE.crystal);
   stat(ctx, 592, 24, 'STARFRUIT', String(world.cargo.fruit), PALETTE.fruit);
   stat(ctx, 692, 24, 'RELIC SHARDS', String(world.cargo.shards), PALETTE.shard);
   stat(ctx, 812, 24, 'ATLAS PAGES', world.cargo.pages + '/' + RULES.pageGoal, PALETTE.page);
@@ -396,11 +396,11 @@ function drawDocked(ctx, world) {
 }
 
 function drawVictory(ctx, world) {
-  dimScreen(ctx, 0.62);
+  dimScreen(ctx, 0.74);
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.accent;
-  ctx.font = FONT.title;
-  ctx.fillText('THE ATLAS IS COMPLETE', VIEW_W / 2, 140);
+  ctx.font = '800 44px "Trebuchet MS", Verdana, sans-serif';
+  ctx.fillText('THE ATLAS IS COMPLETE', VIEW_W / 2 - 60, 140);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = FONT.mid;
   ctx.fillText('Pippa brings the map home. The Home Beacon rings its little bell.', VIEW_W / 2, 178);
